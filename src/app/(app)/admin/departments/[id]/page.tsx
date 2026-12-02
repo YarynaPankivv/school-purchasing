@@ -87,7 +87,7 @@ export async function DepartmentPageContent({ params, searchParams }: PageProps<
                       <form action={setAutoApprove} className="flex items-center gap-2.5">
                         <input type="hidden" name="department_id" value={id} />
                         <input type="hidden" name="user_id" value={m.user_id} />
-                        <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
+                        <label className="flex cursor-pointer items-center gap-2 text-xs text-foreground">
                           <Switch name="auto_approve" defaultChecked={m.auto_approve} />
                           Auto-approval
                         </label>

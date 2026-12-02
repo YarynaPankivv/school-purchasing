@@ -164,8 +164,8 @@ body {
   appearance: none;
   position: relative;
   flex: none;
-  width: 2.5rem;
-  height: 1.5rem;
+  width: 2rem;
+  height: 1.25rem;
   border-radius: 9999px;
   /* Вимкнений стан: нейтральніший за коричневий `input`, але все ще ≥ 3:1 до картки (межа елемента керування). */
   background: color-mix(in oklab, var(--muted-foreground) 78%, var(--card));
@@ -177,8 +177,8 @@ body {
   position: absolute;
   top: 0.1875rem;
   left: 0.1875rem;
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 0.875rem;
+  height: 0.875rem;
   border-radius: 9999px;
   background: var(--card);
   box-shadow: 0 1px 2px oklch(0.2 0.02 70 / 0.3);
@@ -188,7 +188,7 @@ body {
   background: var(--primary);
 }
 .toggle:checked::after {
-  transform: translateX(1rem);
+  transform: translateX(0.75rem);
 }
 .toggle:disabled {
   opacity: 0.5;
