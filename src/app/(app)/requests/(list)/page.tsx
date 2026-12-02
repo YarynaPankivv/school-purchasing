@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { RequestsSkeleton } from "@/components/ui";
 import Link from "next/link";
-import { Alert, EmptyState, Toast, Forbidden, PageShell, RowKeyNav, StatusLinks, type StatusLink } from "@/components/ui";
+import { Alert, EmptyState, Forbidden, Icon, PageShell, RowKeyNav, StatusLinks, Toast, type StatusLink } from "@/components/ui";
 import { requireActiveUser } from "@/lib/auth/session";
 import { orgErrorMessage } from "@/lib/org/errors";
 import { purErrorMessage } from "@/lib/pur/errors";
@@ -175,6 +175,13 @@ export async function RequestsPageContent({ searchParams }: PageProps<"/requests
       {searched.toDecide.length > 0 ? (
         <Alert
           tone="warn"
+          icon="clock"
+          action={
+            <Link href={requestsHref({ view: "decide" })} className="inline-flex items-center gap-1 hover:underline">
+              Review
+              <Icon name="arrow-right" className="size-4" />
+            </Link>
+          }
           message={`${searched.toDecide.length} ${searched.toDecide.length === 1 ? "request is" : "requests are"} waiting for your decision.`}
         />
       ) : null}

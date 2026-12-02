@@ -25,7 +25,12 @@ export type IconName =
   | "sort"
   | "list"
   | "x"
-  | "sparkles";
+  | "sparkles"
+  | "check-circle"
+  | "clock"
+  | "pencil"
+  | "hourglass"
+  | "shield-check";
 
 const PATHS: Record<IconName, ReactNode> = {
   home: (
@@ -104,6 +109,31 @@ const PATHS: Record<IconName, ReactNode> = {
   list: <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />,
   x: <path d="M6 6l12 12M18 6 6 18" />,
   sparkles: <path d="M10 4l1.9 5.1L17 11l-5.1 1.9L10 18l-1.9-5.1L3 11l5.1-1.9zM18 3v4M16 5h4M19 15v4M17 17h4" />,
+  "check-circle": (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  pencil: (
+    <>
+      <path d="M4 20h4L19 9l-4-4L4 16z" />
+      <path d="m13.5 6.5 4 4" />
+    </>
+  ),
+  hourglass: <path d="M7 3h10v3.5a5 5 0 0 1-2 4L14 12l1 1.5a5 5 0 0 1 2 4V21H7v-3.5a5 5 0 0 1 2-4L10 12l-1-1.5a5 5 0 0 1-2-4z" />,
+  "shield-check": (
+    <>
+      <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
 };
 
 export function Icon({ name, className = "size-5" }: { name: IconName; className?: string }) {

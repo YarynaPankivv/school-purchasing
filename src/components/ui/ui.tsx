@@ -315,17 +315,37 @@ export function Card({
 const ALERT_TONES = {
   error: { box: "border-destructive/30 bg-status-rejected text-status-rejected-foreground", icon: "alert" },
   ok: { box: "border-status-approved-foreground/20 bg-status-approved text-status-approved-foreground", icon: "check" },
-  warn: { box: "border-status-pending-foreground/20 bg-status-pending text-status-pending-foreground", icon: "alert" },
+  // Попередження — біла картка з легкою рамкою й петрольним значком, без суцільної заливки; дія (посилання) — справа.
+  warn: { box: "border-border bg-card text-foreground", icon: "alert", iconClass: "text-primary" },
   info: { box: "border-status-info-foreground/20 bg-status-info text-status-info-foreground", icon: "info" },
-} as const satisfies Record<string, { box: string; icon: IconName }>;
+} as const satisfies Record<string, { box: string; icon: IconName; iconClass?: string }>;
 
-export function Alert({ message, tone = "error", id }: { message?: ReactNode; tone?: keyof typeof ALERT_TONES; id?: string }) {
+export function Alert({
+  message,
+  tone = "error",
+  id,
+  icon,
+  action,
+}: {
+  message?: ReactNode;
+  tone?: keyof typeof ALERT_TONES;
+  id?: string;
+  icon?: IconName;
+  action?: ReactNode;
+}) {
   if (!message) return null;
-  const { box, icon } = ALERT_TONES[tone];
+  const { box, icon: toneIcon, iconClass } = ALERT_TONES[tone] as { box: string; icon: IconName; iconClass?: string };
   return (
-    <div id={id} role={tone === "error" ? "alert" : "status"} className={`anim-enter flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm ${box}`}>
-      <Icon name={icon} className="mt-0.5 size-4 shrink-0" />
-      <p>{message}</p>
+    <div
+      id={id}
+      role={tone === "error" ? "alert" : "status"}
+      className={`anim-enter flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-sm ${box}`}
+    >
+      <span className="flex items-start gap-2.5">
+        <Icon name={icon ?? toneIcon} className={`mt-0.5 size-4 shrink-0 ${iconClass ?? ""}`} />
+        <p>{message}</p>
+      </span>
+      {action ? <span className="shrink-0 font-medium text-primary">{action}</span> : null}
     </div>
   );
 }

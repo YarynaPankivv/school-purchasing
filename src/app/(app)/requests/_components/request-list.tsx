@@ -41,12 +41,15 @@ export function RequestList({
   // Куди повертає «Back» на сторінці заявки (звідки людина прийшла: головна чи відфільтрований список).
   backHref?: string;
 }) {
-  // Порожня секція — приглушений підпис і один рядок, а не велика картка: список, де є що робити, лишається на першому екрані.
+  // Порожня секція — невелика центрована плашка (значок, пояснення, дія), а не рядок, що «висить» під заголовком.
   if (items.length === 0) {
     return (
-      <section aria-label={title} className="flex flex-col gap-1">
+      <section aria-label={title} className="flex flex-col gap-2">
         <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">{empty}</div>
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card px-6 py-7 text-center text-sm text-muted-foreground">
+          <Icon name={mine ? "file-plus" : "check-circle"} className="size-7 text-primary" />
+          {empty}
+        </div>
       </section>
     );
   }
