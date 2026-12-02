@@ -42,14 +42,14 @@ export function StatusLinks({ items, label, variant = "chips" }: { items: Status
 function StatCards({ items, label }: { items: StatusLink[]; label: string }) {
   return (
     <nav aria-label={label}>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="flex flex-wrap gap-3">
         {items.map((item) => {
           const urgent = item.urgent === true && (item.count ?? 0) > 0;
           return (
-            <li key={item.label}>
+            <li key={item.label} className="w-full sm:w-52">
               <Link
                 href={item.href}
-                className={`group flex h-full flex-col gap-1.5 rounded-2xl border bg-card px-4 py-2.5 transition-colors ${
+                className={`group flex h-full flex-col gap-3 rounded-2xl border bg-card px-4 py-3.5 transition-colors ${
                   urgent ? "border-primary/40 hover:border-primary/70" : "border-border hover:border-input"
                 }`}
               >
@@ -64,7 +64,7 @@ function StatCards({ items, label }: { items: StatusLink[]; label: string }) {
                   />
                 </span>
                 {item.count === undefined ? null : (
-                  <span className={`text-xl font-semibold leading-none tabular-nums ${urgent ? "text-primary" : "text-foreground"}`}>
+                  <span className={`text-2xl font-semibold leading-none tabular-nums ${urgent ? "text-primary" : "text-foreground"}`}>
                     {item.count}
                   </span>
                 )}
