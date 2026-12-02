@@ -84,14 +84,14 @@ export async function DepartmentPageContent({ params, searchParams }: PageProps<
                       </span>
                     </span>
                     <span className="flex flex-wrap items-center gap-3">
-                      <form action={setAutoApprove} className="flex items-center gap-3 rounded-xl border border-border bg-card py-1.5 pl-3.5 pr-1.5">
+                      <form action={setAutoApprove} className="flex items-center gap-2.5">
                         <input type="hidden" name="department_id" value={id} />
                         <input type="hidden" name="user_id" value={m.user_id} />
                         <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
                           <Switch name="auto_approve" defaultChecked={m.auto_approve} />
                           Auto-approval
                         </label>
-                        <SubmitButton variant="secondary" className="rounded-lg px-3.5 py-1">
+                        <SubmitButton variant="secondary" className="px-2.5 py-1 text-xs">
                           Save
                         </SubmitButton>
                       </form>
@@ -100,14 +100,14 @@ export async function DepartmentPageContent({ params, searchParams }: PageProps<
                         <input type="hidden" name="user_id" value={m.user_id} />
                         <SubmitButton
                           variant="destructive-ghost"
-                          className="gap-1.5 px-3 py-1.5"
+                          className="gap-1 px-2 py-1 text-xs"
                           confirm={
                             effects.length
                               ? `Remove ${label}? This will also remove: ${effects.map((e) => EFFECT_LABELS[e]).join(", ")}.`
                               : `Remove ${label} from the department?`
                           }
                         >
-                          <Icon name="trash" className="size-4" />
+                          <Icon name="trash" className="size-3.5" />
                           Remove
                         </SubmitButton>
                       </form>
