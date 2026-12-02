@@ -49,29 +49,25 @@ function StatCards({ items, label }: { items: StatusLink[]; label: string }) {
             <li key={item.label}>
               <Link
                 href={item.href}
-                className={`group relative flex h-full flex-col gap-2 overflow-hidden rounded-xl border px-4 py-3 transition-[border-color,background-color] ${
-                  urgent
-                    ? "border-primary/30 bg-accent text-accent-foreground hover:border-primary/60"
-                    : "border-border bg-card text-foreground hover:border-input hover:bg-muted"
+                className={`group flex h-full flex-col gap-3 rounded-xl border bg-card px-4 py-3 transition-colors ${
+                  urgent ? "border-primary/40 hover:border-primary/70" : "border-border hover:border-input"
                 }`}
               >
-                {/* Великий блідий значок у кутку: «не просто біле», без нового кольору й без градієнтів. */}
-                {item.icon ? (
-                  <Icon name={item.icon} className="pointer-events-none absolute -bottom-2 -right-1 size-16 text-primary/10" />
-                ) : null}
-                <span className="relative flex items-center justify-between gap-2 text-sm">
-                  <span className="flex items-center gap-2">
-                    {item.icon ? <Icon name={item.icon} className="size-4 shrink-0 text-primary" /> : null}
-                    <span className={urgent ? "font-medium" : "text-muted-foreground"}>{item.label}</span>
-                  </span>
+                <span className="flex items-center justify-between gap-2">
+                  {item.icon ? <Icon name={item.icon} className="size-6 shrink-0 text-primary" /> : <span />}
                   <Icon
                     name="arrow-right"
-                    className="size-4 shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100"
+                    className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"
                   />
                 </span>
-                {item.count === undefined ? null : (
-                  <span className="relative text-2xl font-semibold leading-none tabular-nums">{item.count}</span>
-                )}
+                <span className="flex flex-col gap-1">
+                  <span className="text-sm text-muted-foreground">{item.label}</span>
+                  {item.count === undefined ? null : (
+                    <span className={`text-2xl font-semibold leading-none tabular-nums ${urgent ? "text-primary" : "text-foreground"}`}>
+                      {item.count}
+                    </span>
+                  )}
+                </span>
               </Link>
             </li>
           );

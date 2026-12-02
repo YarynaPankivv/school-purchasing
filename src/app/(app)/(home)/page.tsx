@@ -48,11 +48,11 @@ export async function HomeContent() {
 
   // Найтерміновіше — першим; на екрані не більше чотирьох (решта — на /requests).
   const links: StatusLink[] = [
-    ...(showDecisions ? [{ href: requestsHref({ view: "decide" }), label: "To decide", count: toDecide, urgent: true, icon: "check" as const }] : []),
-    ...(isAdmin ? [{ href: "/requests", label: "Awaiting decision", count: awaiting, urgent: true, icon: "users" as const }] : []),
-    { href: requestsHref({ status: "draft" }), label: "Drafts", count: drafts, icon: "file-plus" as const },
-    { href: requestsHref({ status: "pending" }), label: PURCHASE_STATUS_LABELS.pending, count: pending, icon: "list" as const },
-    { href: requestsHref({ status: "approved" }), label: PURCHASE_STATUS_LABELS.approved, count: approved, icon: "shield" as const },
+    ...(showDecisions ? [{ href: requestsHref({ view: "decide" }), label: "To decide", count: toDecide, urgent: true, icon: "check-circle" as const }] : []),
+    ...(isAdmin ? [{ href: "/requests", label: "Awaiting decision", count: awaiting, urgent: true, icon: "clock" as const }] : []),
+    { href: requestsHref({ status: "draft" }), label: "Drafts", count: drafts, icon: "pencil" as const },
+    { href: requestsHref({ status: "pending" }), label: PURCHASE_STATUS_LABELS.pending, count: pending, icon: "hourglass" as const },
+    { href: requestsHref({ status: "approved" }), label: PURCHASE_STATUS_LABELS.approved, count: approved, icon: "shield-check" as const },
   ]
     // Нулі не ведуть у порожні списки: лишаємо чип, коли в ньому є заявки або це черга на рішення (нуль там теж новина).
     .filter((link) => (link.count ?? 0) > 0 || link.urgent)
