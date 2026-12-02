@@ -167,7 +167,8 @@ body {
   width: 2.5rem;
   height: 1.5rem;
   border-radius: 9999px;
-  background: var(--input);
+  /* Вимкнений стан: нейтральніший за коричневий `input`, але все ще ≥ 3:1 до картки (межа елемента керування). */
+  background: color-mix(in oklab, var(--muted-foreground) 78%, var(--card));
   cursor: pointer;
   transition: background-color 0.15s var(--ease-smooth);
 }

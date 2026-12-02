@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DepartmentDetailSkeleton } from "@/components/ui";
 import { notFound } from "next/navigation";
-import { Avatar, Badge, Card, EmptyState, Field, Forbidden, PageShell, RoleBadge, Select, SubmitButton, Switch, Toast } from "@/components/ui";
+import { Avatar, Badge, Card, EmptyState, Field, Forbidden, Icon, PageShell, RoleBadge, Select, SubmitButton, Switch, Toast } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth/session";
 import {
   NO_APPROVER_LABEL,
@@ -84,14 +84,14 @@ export async function DepartmentPageContent({ params, searchParams }: PageProps<
                       </span>
                     </span>
                     <span className="flex flex-wrap items-center gap-3">
-                      <form action={setAutoApprove} className="flex items-center gap-2">
+                      <form action={setAutoApprove} className="flex items-center gap-3 rounded-xl border border-border bg-card py-1.5 pl-3.5 pr-1.5">
                         <input type="hidden" name="department_id" value={id} />
                         <input type="hidden" name="user_id" value={m.user_id} />
                         <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
                           <Switch name="auto_approve" defaultChecked={m.auto_approve} />
                           Auto-approval
                         </label>
-                        <SubmitButton variant="outline" className="px-3 py-1.5">
+                        <SubmitButton variant="secondary" className="rounded-lg px-3.5 py-1">
                           Save
                         </SubmitButton>
                       </form>
@@ -100,13 +100,14 @@ export async function DepartmentPageContent({ params, searchParams }: PageProps<
                         <input type="hidden" name="user_id" value={m.user_id} />
                         <SubmitButton
                           variant="destructive-ghost"
-                          className="px-3 py-1.5"
+                          className="gap-1.5 px-3 py-1.5"
                           confirm={
                             effects.length
                               ? `Remove ${label}? This will also remove: ${effects.map((e) => EFFECT_LABELS[e]).join(", ")}.`
                               : `Remove ${label} from the department?`
                           }
                         >
+                          <Icon name="trash" className="size-4" />
                           Remove
                         </SubmitButton>
                       </form>
