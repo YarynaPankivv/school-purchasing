@@ -49,7 +49,7 @@ function StatCards({ items, label }: { items: StatusLink[]; label: string }) {
             <li key={item.label}>
               <Link
                 href={item.href}
-                className={`group flex h-full flex-col gap-2 rounded-xl border bg-card px-4 py-3 transition-colors ${
+                className={`group flex h-full flex-col gap-3 rounded-2xl border bg-card px-5 py-4 transition-colors ${
                   urgent ? "border-primary/40 hover:border-primary/70" : "border-border hover:border-input"
                 }`}
               >
