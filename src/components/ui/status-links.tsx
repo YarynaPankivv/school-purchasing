@@ -49,25 +49,25 @@ function StatCards({ items, label }: { items: StatusLink[]; label: string }) {
             <li key={item.label}>
               <Link
                 href={item.href}
-                className={`group flex h-full flex-col gap-3 rounded-xl border bg-card px-4 py-3 transition-colors ${
+                className={`group flex h-full flex-col gap-2 rounded-xl border bg-card px-4 py-3 transition-colors ${
                   urgent ? "border-primary/40 hover:border-primary/70" : "border-border hover:border-input"
                 }`}
               >
                 <span className="flex items-center justify-between gap-2">
-                  {item.icon ? <Icon name={item.icon} className="size-6 shrink-0 text-primary" /> : <span />}
+                  <span className="flex items-center gap-2">
+                    {item.icon ? <Icon name={item.icon} className="size-5 shrink-0 text-primary" /> : null}
+                    <span className="text-sm text-muted-foreground">{item.label}</span>
+                  </span>
                   <Icon
                     name="arrow-right"
                     className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"
                   />
                 </span>
-                <span className="flex flex-col gap-1">
-                  <span className="text-sm text-muted-foreground">{item.label}</span>
-                  {item.count === undefined ? null : (
-                    <span className={`text-2xl font-semibold leading-none tabular-nums ${urgent ? "text-primary" : "text-foreground"}`}>
-                      {item.count}
-                    </span>
-                  )}
-                </span>
+                {item.count === undefined ? null : (
+                  <span className={`text-2xl font-semibold leading-none tabular-nums ${urgent ? "text-primary" : "text-foreground"}`}>
+                    {item.count}
+                  </span>
+                )}
               </Link>
             </li>
           );
